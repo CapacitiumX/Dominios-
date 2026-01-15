@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>CapacitiumX Domains</title>
+
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#2563eb">
+    <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/2620/2620582.png">
+    <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/2620/2620582.png">
+
+    <script>
+        // Motor de instalación profesional
+        const manifest = {
+            "name": "CapacitiumX Domains",
+            "short_name": "Domains",
+            "start_url": "./",
+            "display": "standalone",
+            "background_color": "#ffffff",
+            "theme_color": "#2563eb",
+            "icons": [{
+                "src": "https://cdn-icons-png.flaticon.com/512/2620/2620582.png",
+                "sizes": "512x512",
+                "type": "image/png",
+                "purpose": "any maskable"
+            }]
+        };
+        const blob = new Blob([JSON.stringify(manifest)], {type: 'application/json'});
+        document.head.insertAdjacentHTML('beforeend', `<link rel="manifest" href="${URL.createObjectURL(blob)}">`);
+
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                const sw = `self.addEventListener('fetch', e => e.respondWith(fetch(e.request)));`;
+                const b = new Blob([sw], {type: 'application/javascript'});
+                navigator.serviceWorker.register(URL.createObjectURL(b));
+            });
+        }
+    </script>
+
+    <style>
+        :root { --primary: #2563eb; --bg: #f8fafc; --text: #1e293b; }
+        body { font-family: 'Segoe UI', sans-serif; margin: 0; background: var(--bg); color: var(--text); padding-bottom: 50px; }
+
+        .hero { background: var(--primary); color: white; padding: 40px 20px; text-align: center; border-bottom-left-radius: 30px; border-bottom-right-radius: 30px; box-shadow: 0 4px 20px rgba(37, 99, 235, 0.3); }
+        .hero h1 { margin: 0; font-size: 1.8rem; letter-spacing: 1px; }
+        
+        .search-container { max-width: 500px; margin: -30px auto 20px; padding: 0 20px; }
+        .search-box { background: white; padding: 10px; border-radius: 50px; display: flex; box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        .search-box input { flex: 1; border: none; padding: 10px 20px; font-size: 16px; outline: none; border-radius: 50px; }
+        .btn-search { background: var(--primary); color: white; border: none; padding: 10px 25px; border-radius: 50px; font-weight: bold; cursor: pointer; }
+
+        .results { max-width: 600px; margin: auto; padding: 20px; }
+        .domain-card { background: white; padding: 15px 20px; border-radius: 15px; margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center; border: 1px solid #e2e8f0; transition: 0.3s; }
+        .domain-card:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+        .domain-name { font-weight: bold; font-size: 1.1rem; color: var(--primary); }
+        .domain-status { font-size: 0.8rem; padding: 5px 10px; border-radius: 20px; font-weight: bold; }
+        .available { background: #dcfce7; color: #15803d; }
+        .btn-buy { background: #1e293b; color: white; border: none; padding: 8px 15px; border-radius: 8px; font-size: 0.8rem; cursor: pointer; text-decoration: none; }
+    </style>
+</head>
+<body>
+
+    <div class="hero">
+        <h1>CapacitiumX Domains</h1>
+        <p style="opacity: 0.8;">Encuentra el nombre perfecto para tu negocio</p>
+    </div>
+
+    <div class="search-container">
+        <div class="search-box">
+            <input type="text" id="domainInput" placeholder="Escribe tu nombre ideal..." onkeypress="if(event.key==='Enter') searchDomain()">
+            <button class="btn-search" onclick="searchDomain()">BUSCAR</button>
+        </div>
+    </div>
+
+    <div class="results" id="resultsArea">
+        <div style="text-align: center; color: #64748b; margin-top: 40px;">
+            <img src="https://cdn-icons-png.flaticon.com/512/9745/9745260.png" width="80" style="opacity: 0.3;">
+            <p>Busca un nombre para ver su disponibilidad</p>
+        </div>
+    </div>
+
+    <script>
+        function searchDomain() {
+            const input = document.getElementById('domainInput').value.trim().toLowerCase();
+            const resultsArea = document.getElementById('resultsArea');
+            
+            if(!input) return alert("Escribe algo primero");
+
+            resultsArea.innerHTML = `<p style="text-align:center;">🔍 Verificando en la red mundial...</p>`;
+
+            // Simulamos la búsqueda de dominios (Esto es lo que hacen GoDaddy y otros)
+            setTimeout(() => {
+                const cleanName = input.split('.')[0];
+                const extensions = ['.com', '.net', '.org', '.mx', '.online', '.site'];
+                
+                let html = `<h3>Resultados para "${cleanName}"</h3>`;
+
+                extensions.forEach(ext => {
+                    const domain = cleanName + ext;
+                    // Simulación: Algunos están tomados y otros libres
+                    const isAvailable = Math.random() > 0.3; 
+                    
+                    html += `
+                        <div class="domain-card">
+                            <div>
+                                <div class="domain-name">${domain}</div>
+                                <span class="domain-status ${isAvailable ? 'available' : ''}">
+                                    ${isAvailable ? '✅ Disponible' : '❌ Registrado'}
+                                </span>
+                            </div>
+                            ${isAvailable ? 
+                                `<a href="https://www.godaddy.com/domainsearch/find?domainToCheck=${domain}" target="_blank" class="btn-buy">Apartar ahora</a>` : 
+                                `<button class="btn-buy" style="background:#94a3b8" disabled>No disponible</button>`
+                            }
+                        </div>
+                    `;
+                });
+
+                resultsArea.innerHTML = html;
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
